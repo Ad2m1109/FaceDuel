@@ -1,0 +1,62 @@
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#111;font-family:'Arial Black','Segoe UI Black',Arial,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+
+/* Video & Canvas */
+#video{position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);z-index:0}
+#gameCanvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:1}
+
+/* Shared screen styles */
+.screen{position:fixed;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10}
+.hidden{display:none!important}
+
+/* Start screen */
+#startScreen{background:linear-gradient(135deg,rgba(20,0,0,.92),rgba(0,0,30,.92));color:#fff;text-align:center;padding:30px}
+.title{font-size:clamp(1.8em,5vw,3em);color:#f33;text-shadow:0 0 15px #f00,3px 3px 0 #000;margin-bottom:6px;line-height:1.2}
+.subtitle{font-size:clamp(.8em,2.5vw,1.2em);color:#fc0;text-shadow:2px 2px 0 #000;margin-bottom:20px}
+.privacy{font-size:.7em;color:#777;margin-bottom:24px;max-width:320px;line-height:1.4}
+
+/* Buttons */
+.btn{font-size:clamp(1em,3vw,1.3em);padding:14px 45px;border:none;border-radius:12px;cursor:pointer;font-family:inherit;font-weight:700;text-transform:uppercase;letter-spacing:1px;transition:transform .1s}
+.btn:active{transform:scale(.95)}
+.btn-start{background:linear-gradient(180deg,#f44,#c00);color:#fff;box-shadow:0 4px 0 #800,0 6px 20px rgba(255,0,0,.3)}
+.btn-green{background:linear-gradient(180deg,#4c4,#282);color:#fff;box-shadow:0 4px 0 #151,0 6px 20px rgba(0,255,0,.3)}
+
+/* Denied screen */
+#deniedScreen{background:rgba(0,0,0,.92);color:#fff;text-align:center;padding:30px}
+#deniedScreen h2{margin-bottom:12px;font-size:1.4em}
+#deniedScreen p{margin-bottom:22px;color:#aaa;font-size:.85em;line-height:1.4}
+
+/* Loading screen */
+#loadingScreen{background:rgba(0,0,0,.92);color:#fff;text-align:center;padding:30px}
+.spinner{width:40px;height:40px;border:4px solid rgba(255,255,255,.2);border-top-color:#f44;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 15px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Rotate screen */
+#rotateScreen{background:rgba(0,0,0,.95);color:#fff;text-align:center;padding:30px}
+#rotateScreen .icon{font-size:3em;margin-bottom:15px;animation:rotatePhone 2s ease-in-out infinite}
+@keyframes rotatePhone{0%,100%{transform:rotate(0deg)}50%{transform:rotate(90deg)}}
+#rotateScreen h2{font-size:1.3em;margin-bottom:10px}
+#rotateScreen p{color:#aaa;font-size:.85em}
+
+/* HP bar */
+#hpBar{position:fixed;top:8px;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:0 15px;z-index:5;pointer-events:none}
+.hp-side{display:flex;flex-direction:column;align-items:center;gap:1px}
+.hp-label{font-size:clamp(.7em,2vw,.9em);color:#fff;text-shadow:1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}
+.hp-hearts{font-size:clamp(1em,3vw,1.4em);letter-spacing:2px}
+.p1-label{color:#4af}
+.p2-label{color:#f55}
+
+/* Status overlay */
+#statusOverlay{position:fixed;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;z-index:5;pointer-events:none}
+#statusText{font-size:clamp(.9em,3.5vw,1.5em);color:#fff;text-shadow:2px 2px 0 #000,-1px -1px 0 #000;text-align:center;padding:20px;line-height:1.4}
+
+/* Countdown */
+#countdownText{font-size:clamp(3em,15vw,7em);color:#f33;text-shadow:4px 4px 0 #000,0 0 30px rgba(255,0,0,.5);text-align:center;animation:cp .4s ease-out}
+#countdownText.fight{color:#fc0;font-size:clamp(2em,8vw,4em);text-shadow:4px 4px 0 #000,0 0 30px rgba(255,200,0,.5)}
+@keyframes cp{0%{transform:scale(1.6);opacity:.3}100%{transform:scale(1);opacity:1}}
+
+/* Win screen */
+#winScreen{background:rgba(0,0,0,.78);color:#fff;text-align:center;padding:30px}
+#winScreen h1{font-size:clamp(1.5em,6vw,2.8em);margin-bottom:24px;text-shadow:3px 3px 0 #000}
+.winner-p1{color:#4af}
+.winner-p2{color:#f55}

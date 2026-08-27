@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Face Sword Fight</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Start Screen -->
+  <div id="startScreen" class="screen">
+    <div class="title">&#9876; FACE SWORD FIGHT &#9876;</div>
+    <div class="subtitle">2 PLAYER SWORD DUEL</div>
+    <div class="privacy">Hold phone landscape. Stand side-by-side in profile. Camera processing stays on your device.</div>
+    <button id="startBtn" class="btn btn-start">START GAME</button>
+  </div>
+
+  <!-- Rotate Phone Screen -->
+  <div id="rotateScreen" class="screen hidden">
+    <div class="icon">&#128241;</div>
+    <h2>Rotate Your Phone</h2>
+    <p>Hold your phone horizontally (landscape) to play.</p>
+  </div>
+
+  <!-- Loading Screen -->
+  <div id="loadingScreen" class="screen hidden">
+    <div class="spinner"></div>
+    <div style="color:#ccc;font-size:.9em">Loading face detection...</div>
+  </div>
+
+  <!-- Camera Denied Screen -->
+  <div id="deniedScreen" class="screen hidden">
+    <h2>Camera Access Required</h2>
+    <p>Please allow camera access in your browser settings to play.</p>
+    <button id="retryBtn" class="btn btn-start">TRY AGAIN</button>
+  </div>
+
+  <!-- Game Elements -->
+  <video id="video" autoplay playsinline muted class="hidden"></video>
+  <canvas id="gameCanvas" class="hidden"></canvas>
+
+  <!-- HP Bar -->
+  <div id="hpBar" class="hidden">
+    <div class="hp-side">
+      <div class="hp-label p1-label">PLAYER 1</div>
+      <div class="hp-hearts" id="p1Hp"></div>
+    </div>
+    <div class="hp-side">
+      <div class="hp-label p2-label">PLAYER 2</div>
+      <div class="hp-hearts" id="p2Hp"></div>
+    </div>
+  </div>
+
+  <!-- Status / Countdown Overlay -->
+  <div id="statusOverlay" class="hidden">
+    <div id="statusText"></div>
+    <div id="countdownText"></div>
+  </div>
+
+  <!-- Win Screen -->
+  <div id="winScreen" class="screen hidden">
+    <h1 id="winnerText">PLAYER 1 WINS!</h1>
+    <button id="playAgainBtn" class="btn btn-green">PLAY AGAIN</button>
+  </div>
+
+  <script type="module" src="js/game.js"></script>
+</body>
+</html>
